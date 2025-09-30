@@ -55,11 +55,8 @@ export default function Ball() {
     if (newPosition[2] > 29) {
       // Check if ball is within goal width
       if (newPosition[0] > -3.66 && newPosition[0] < 3.66 && newPosition[1] < 2.44) {
-        // Blue team scores (ball in red goal)
         setBlueScore(blueScore + 1);
         playSuccess();
-        console.log("GOAL! Blue team scores!");
-        // Reset ball position
         setBallPosition([0, 0.5, 0]);
         setBallVelocity([0, 0, 0]);
         return;
@@ -74,11 +71,8 @@ export default function Ball() {
     if (newPosition[2] < -29) {
       // Check if ball is within goal width
       if (newPosition[0] > -3.66 && newPosition[0] < 3.66 && newPosition[1] < 2.44) {
-        // Red team scores (ball in blue goal)
         setRedScore(redScore + 1);
         playSuccess();
-        console.log("GOAL! Red team scores!");
-        // Reset ball position
         setBallPosition([0, 0.5, 0]);
         setBallVelocity([0, 0, 0]);
         return;

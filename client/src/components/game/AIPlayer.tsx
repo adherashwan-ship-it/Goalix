@@ -9,7 +9,7 @@ interface AIPlayerProps {
 }
 
 export default function AIPlayer({ position, color }: AIPlayerProps) {
-  const meshRef = useRef<THREE.Mesh>(null);
+  const meshRef = useRef<THREE.Group>(null);
   const { ballPosition, setBallPosition, setBallVelocity, playerPosition } = useGameState();
 
   useFrame((state, delta) => {
@@ -54,36 +54,58 @@ export default function AIPlayer({ position, color }: AIPlayerProps) {
       const shootPower = 20;
       
       setBallVelocity([
-        goalDirection.x * shootPower + (Math.random() - 0.5) * 5, // Add some randomness
+        goalDirection.x * shootPower + (Math.random() - 0.5) * 5,
         3,
         goalDirection.z * shootPower
       ]);
-      
-      console.log("AI shooting!");
     }
   });
 
   return (
-    <mesh
-      ref={meshRef}
-      position={position}
-      castShadow
-      receiveShadow
-    >
-      <boxGeometry args={[1.5, 2, 1]} />
-      <meshLambertMaterial color={color} />
-      
-      {/* AI indicator */}
-      <mesh position={[0, 1.5, 0]}>
+    <group ref={meshRef} position={position}>
+      {/* Legs */}
+      <mesh position={[-0.25, 0.4, 0]} castShadow>
+        <cylinderGeometry args={[0.15, 0.15, 0.8]} />
+        <meshLambertMaterial color="#2c2c2c" />
+      </mesh>
+      <mesh position={[0.25, 0.4, 0]} castShadow>
+        <cylinderGeometry args={[0.15, 0.15, 0.8]} />
+        <meshLambertMaterial color="#2c2c2c" />
+      </mesh>
+
+      {/* Torso with jersey */}
+      <mesh position={[0, 1.2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.8, 0.9, 0.5]} />
+        <meshLambertMaterial color={color} />
+      </mesh>
+
+      {/* Jersey stripes */}
+      <mesh position={[0, 1.2, 0.26]} castShadow>
+        <boxGeometry args={[0.6, 0.7, 0.02]} />
+        <meshLambertMaterial color="#FFFFFF" />
+      </mesh>
+
+      {/* Arms */}
+      <mesh position={[-0.5, 1.2, 0]} castShadow rotation={[0, 0, Math.PI / 8]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.7]} />
+        <meshLambertMaterial color={color} />
+      </mesh>
+      <mesh position={[0.5, 1.2, 0]} castShadow rotation={[0, 0, -Math.PI / 8]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.7]} />
+        <meshLambertMaterial color={color} />
+      </mesh>
+
+      {/* Head */}
+      <mesh position={[0, 1.9, 0]} castShadow>
         <sphereGeometry args={[0.3]} />
-        <meshLambertMaterial color="#FFD700" />
+        <meshLambertMaterial color="#ffdbac" />
       </mesh>
-      
-      {/* AI label */}
+
+      {/* AI indicator */}
       <mesh position={[0, 2.5, 0]}>
-        <boxGeometry args={[0.1, 0.1, 0.1]} />
-        <meshBasicMaterial color="#FFD700" />
+        <coneGeometry args={[0.2, 0.3]} />
+        <meshBasicMaterial color="#0066CC" />
       </mesh>
-    </mesh>
+    </group>
   );
 }
